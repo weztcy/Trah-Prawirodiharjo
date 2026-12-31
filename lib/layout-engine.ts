@@ -5,7 +5,7 @@ import { deriveGenerations } from "@/lib/family-graph";
 
 export type PersonNodeData = { personId: string; fullName: string; nickname?: string; generation: number; avatarUrl?: string; selected?: boolean };
 export type JunctionNodeData = { familyUnitId: string };
-export type FamilyEdgeData = { kind: "parent" | "marriage"; railY?: number; railStart?: number; railEnd?: number; drawRail?: boolean };
+export type FamilyEdgeData = { kind: "parent" | "marriage"; railY?: number; railStart?: number; railEnd?: number; drawRail?: boolean; junctionX?: number; junctionY?: number };
 export type TreeNode = Node<PersonNodeData | JunctionNodeData>;
 export type TreeEdge = Edge<FamilyEdgeData>;
 export type LayoutResult = { nodes: TreeNode[]; edges: TreeEdge[]; width: number; height: number };
@@ -51,10 +51,11 @@ export function layoutFamilyTree(data: FamilyData, config: LayoutConfig = defaul
     return Math.max(coupleWidth, childWidths.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, childWidths.length - 1));
   };
 
-  const addMarriageEdge = (unit: FamilyUnit) => {
+  const addMarriageEdge = (unit: FamilyUnit, junctionX?: number, junctionY?: number) => {
     if (unit.partnerIds.length < 2) return;
     const [left, right] = unit.partnerIds;
-    edges.push({ id: `marriage-${unit.id}`, source: left, target: right, sourceHandle: "right", targetHandle: "left", type: "marriage", data: { kind: "marriage" } });
+    const edgeData = { kind: "marriage" as const, ...(junctionX === undefined || junctionY === undefined ? {} : { junctionX, junctionY }) };
+    edges.push({ id: `marriage-${unit.id}`, source: left, target: right, sourceHandle: "right", targetHandle: "left", type: "marriage", data: edgeData });
   };
 
   const layoutUnit = (unitId: string, originX: number, generation: number, stack = new Set<string>()): { width: number; centerX: number; junctionId: string } => {
@@ -93,9 +94,12 @@ export function layoutFamilyTree(data: FamilyData, config: LayoutConfig = defaul
     const partnerCenter = partnerStart + partnerTotal / 2;
     const junctionId = `junction-${unit.id}`;
     const junctionY = (generation - 1) * (config.nodeHeight + config.generationGap) + config.nodeHeight + 12;
-    nodes.push({ id: junctionId, type: "junction", position: { x: partnerCenter - 4, y: junctionY }, data: { familyUnitId: unit.id }, draggable: false, selectable: false, style: { width: 8, height: 8 } });
-    addMarriageEdge(unit);
-    if (childPositions.length) {
+    const hasChildren = childPositions.length > 0;
+    if (hasChildren) {
+      nodes.push({ id: junctionId, type: "junction", position: { x: partnerCenter - 4, y: junctionY }, data: { familyUnitId: unit.id }, draggable: false, selectable: false, style: { width: 8, height: 8 } });
+    }
+    addMarriageEdge(unit, hasChildren ? partnerCenter : undefined, hasChildren ? junctionY : undefined);
+    if (hasChildren) {
       const railY = junctionY + 32;
       const start = childPositions[0].x + personWidth / 2;
       const end = childPositions[childPositions.length - 1].x + personWidth / 2;

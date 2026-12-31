@@ -3,17 +3,17 @@
 import { BaseEdge, getStraightPath, type EdgeProps } from "@xyflow/react";
 import type { TreeEdge } from "@/lib/layout-engine";
 
-export function MarriageEdge({ sourceX, sourceY, targetX, targetY, style }: EdgeProps<TreeEdge>) {
+export function MarriageEdge({ sourceX, sourceY, targetX, targetY, data, style }: EdgeProps<TreeEdge>) {
   const [path] = getStraightPath({ sourceX, sourceY, targetX, targetY });
-  return <BaseEdge path={path} style={style} className="marriage-path" />;
+  const junctionX = data?.junctionX ?? (sourceX + targetX) / 2;
+  const marriageY = (sourceY + targetY) / 2;
+  const junctionStem = data?.junctionY === undefined ? "" : ` M ${junctionX} ${marriageY} V ${data.junctionY}`;
+  return <BaseEdge path={`${path}${junctionStem}`} style={style} className="marriage-path" />;
 }
 
 export function FamilyEdge({ sourceX, sourceY, targetX, targetY, data, style }: EdgeProps<TreeEdge>) {
   const railY = data?.railY ?? (sourceY + targetY) / 2;
-  const railStart = data?.railStart ?? Math.min(sourceX, targetX);
-  const railEnd = data?.railEnd ?? Math.max(sourceX, targetX);
-  const rail = data?.drawRail ? ` M ${railStart} ${railY} H ${railEnd}` : "";
-  const path = `M ${sourceX} ${sourceY} V ${railY}${rail} M ${targetX} ${railY} V ${targetY}`;
+  const path = `M ${sourceX} ${sourceY} V ${railY} H ${targetX} V ${targetY}`;
   return <BaseEdge path={path} style={style} className="edge-path" />;
 }
 
