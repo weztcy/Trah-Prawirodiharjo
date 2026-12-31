@@ -36,4 +36,3 @@ export function getUnitGeneration(data: FamilyData, unit: FamilyUnit) {
   const generations = deriveGenerations(data);
   return unit.partnerIds.map((personId) => generations.get(personId)).find((value): value is number => Boolean(value)) ?? unit.generation ?? 1;
 }
-

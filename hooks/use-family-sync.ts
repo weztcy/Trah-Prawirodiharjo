@@ -26,4 +26,3 @@ export function useFamilySync() {
     return () => { void supabase.removeChannel(channel); };
   }, [load, setError]);
 }
-

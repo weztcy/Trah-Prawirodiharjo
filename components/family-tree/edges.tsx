@@ -18,4 +18,3 @@ export function FamilyEdge({ sourceX, sourceY, targetX, targetY, data, style }: 
 }
 
 export const edgeTypes = { family: FamilyEdge, marriage: MarriageEdge };
-

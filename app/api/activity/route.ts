@@ -1,15 +1,15 @@
-import { NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+﻿import { NextResponse } from "next/server";
+import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
+import { hasEditorSession } from "@/lib/edit-auth";
+import { isSupabaseConfigured, supabaseServiceRoleKey } from "@/lib/supabase/env";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  if (!isSupabaseConfigured) return NextResponse.json({ error: "Supabase belum dikonfigurasi", mode: "demo" }, { status: 503 });
+  if (!isSupabaseConfigured || !supabaseServiceRoleKey) return NextResponse.json({ error: "Supabase server belum dikonfigurasi." }, { status: 503 });
+  if (!await hasEditorSession()) return NextResponse.json({ error: "Password editor diperlukan" }, { status: 401 });
   try {
-    const client = await createSupabaseServerClient();
-    const { data: { user } } = await client.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Akses keluarga diperlukan" }, { status: 401 });
+    const client = createSupabaseServiceRoleClient();
     const { data, error } = await client.from("activity_logs").select("id,action_type,entity_type,entity_id,created_at,new_data").order("created_at", { ascending: false }).limit(100);
     if (error) throw error;
     return NextResponse.json(data ?? [], { headers: { "Cache-Control": "no-store" } });
@@ -17,4 +17,3 @@ export async function GET() {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Gagal membaca riwayat" }, { status: 500 });
   }
 }
-

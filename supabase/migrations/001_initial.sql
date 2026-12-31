@@ -235,3 +235,16 @@ begin
 end;
 $$;
 
+-- Public map access. Mutations remain protected by the editor session in the application layer.
+drop policy if exists "public family members can read" on public.family_members;
+create policy "public family members can read" on public.family_members for select to anon, authenticated using (true);
+drop policy if exists "public family units can read" on public.family_units;
+create policy "public family units can read" on public.family_units for select to anon, authenticated using (true);
+drop policy if exists "public relation rows can read" on public.family_unit_partners;
+create policy "public relation rows can read" on public.family_unit_partners for select to anon, authenticated using (true);
+drop policy if exists "public child rows can read" on public.family_unit_children;
+create policy "public child rows can read" on public.family_unit_children for select to anon, authenticated using (true);
+drop policy if exists "public root rows can read" on public.family_roots;
+create policy "public root rows can read" on public.family_roots for select to anon, authenticated using (true);
+drop policy if exists "public tree settings can read" on public.tree_settings;
+create policy "public tree settings can read" on public.tree_settings for select to anon, authenticated using (true);

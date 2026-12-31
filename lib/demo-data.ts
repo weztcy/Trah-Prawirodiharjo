@@ -113,4 +113,3 @@ export function generateDemoData(): FamilyData {
   validateDemoData(data);
   return data;
 }
-

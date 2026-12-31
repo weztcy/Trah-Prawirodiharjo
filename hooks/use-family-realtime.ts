@@ -12,4 +12,3 @@ export function useFamilyRealtime(onChange: () => void) {
     return () => { void supabase.removeChannel(channel); };
   }, [onChange]);
 }
-

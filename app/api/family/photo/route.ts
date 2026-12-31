@@ -1,15 +1,15 @@
-import { NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+﻿import { NextResponse } from "next/server";
+import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
+import { hasEditorSession } from "@/lib/edit-auth";
+import { isSupabaseConfigured, supabaseServiceRoleKey } from "@/lib/supabase/env";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (!isSupabaseConfigured) return NextResponse.json({ error: "Supabase belum dikonfigurasi" }, { status: 503 });
+  if (!isSupabaseConfigured || !supabaseServiceRoleKey) return NextResponse.json({ error: "Supabase server belum dikonfigurasi." }, { status: 503 });
+  if (!await hasEditorSession()) return NextResponse.json({ error: "Password editor diperlukan" }, { status: 401 });
   try {
-    const client = await createSupabaseServerClient();
-    const { data: { user } } = await client.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Akses keluarga diperlukan" }, { status: 401 });
+    const client = createSupabaseServiceRoleClient();
     const form = await request.formData();
     const memberId = String(form.get("memberId") ?? "");
     const file = form.get("file");
@@ -26,4 +26,3 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Upload foto gagal" }, { status: 500 });
   }
 }
-

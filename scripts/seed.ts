@@ -54,4 +54,3 @@ async function runSupabaseSeed() {
 }
 
 runSupabaseSeed().catch((error) => { console.error(error); process.exitCode = 1; });
-

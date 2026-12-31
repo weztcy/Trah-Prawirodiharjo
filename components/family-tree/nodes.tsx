@@ -13,4 +13,3 @@ export const PersonNode = memo(function PersonNode({ data, selected }: NodeProps
 export const JunctionNode = memo(function JunctionNode({ data }: NodeProps & { data: JunctionNodeData }) {
   return <div className="junction-node" aria-label={`Junction ${data.familyUnitId}`}><Handle id="bottom" type="source" position={Position.Bottom} style={{ opacity: 0 }} /></div>;
 });
-

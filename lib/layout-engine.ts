@@ -144,4 +144,3 @@ export function assertLayoutInvariants(data: FamilyData, result: LayoutResult) {
   }));
   return true;
 }
-

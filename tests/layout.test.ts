@@ -70,4 +70,3 @@ describe("recursive family-unit layout", () => {
     expect(assertLayoutInvariants(data, result)).toBe(true);
   });
 });
-

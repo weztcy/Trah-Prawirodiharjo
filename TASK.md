@@ -1,4 +1,4 @@
-# MASTER PROMPT â€” TRAH PRAWIRODIHARDJO
+# MASTER PROMPT — TRAH PRAWIRODIHARDJO
 
 ## 1. Role & Objective
 
@@ -149,7 +149,7 @@ Halaman sederhana yang berisi informasi mengenai keluarga Prawirodiharjo dan tuj
 
 Gunakan konten placeholder yang dapat diperbarui kemudian. Jangan mengarang sejarah keluarga sebagai fakta.
 
-## 6. Core Feature â€” Interactive Family Tree
+## 6. Core Feature — Interactive Family Tree
 
 Bangun family tree yang benar-benar interaktif, dinamis, scalable, dan berbasis relational data.
 
@@ -198,24 +198,24 @@ Setiap hubungan pasangan memiliki sebuah union node atau marriage junction yang 
 Contoh struktur konseptual:
 
 ```text
-     [Ayah] â”€â”€â”€â”€â”€â”€â”€ [Ibu]
-              â”‚
+     [Ayah] ─────── [Ibu]
+              │
         Family Junction
-              â”‚
-      â”Œâ”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”
-      â”‚       â”‚       â”‚
+              │
+      ┌───────┼───────┐
+      │       │       │
    [Anak 1] [Anak 2] [Anak 3]
 ```
 
 Ketika Anak 1 menikah:
 
 ```text
- [Anak 1] â”€â”€â”€â”€â”€ [Pasangan Anak 1]
-             â”‚
+ [Anak 1] ───── [Pasangan Anak 1]
+             │
        Family Junction
-             â”‚
-       â”Œâ”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”
-       â”‚           â”‚
+             │
+       ┌─────┴─────┐
+       │           │
    [Cucu 1]    [Cucu 2]
 ```
 
@@ -554,7 +554,7 @@ Tambahkan generation indicator yang memudahkan pengguna mengetahui posisi setiap
 
 Contoh:
 
-- Generasi 1 â€” Leluhur
+- Generasi 1 — Leluhur
 - Generasi 2
 - Generasi 3
 - Generasi 4
@@ -762,7 +762,7 @@ Sediakan local demo mode agar aplikasi dapat diuji sebelum Supabase dikonfiguras
 
 Demo mode harus diberi penanda yang jelas dan tidak boleh berpura-pura bahwa data lokal telah tersimpan ke Supabase.
 
-## 18. Dummy Data â€” Five Generations
+## 18. Dummy Data — Five Generations
 
 Buat dummy data lengkap sampai generasi kelima.
 
@@ -789,7 +789,7 @@ Ketentuan wajib:
 - Gunakan foto placeholder atau avatar lokal yang konsisten.
 - Seluruh hubungan orang tua, pasangan, dan anak harus valid.
 
-Targetkan sekitar 150â€“250 individual person nodes, termasuk pasangan, untuk menguji skalabilitas layout.
+Targetkan sekitar 150–250 individual person nodes, termasuk pasangan, untuk menguji skalabilitas layout.
 
 Jumlah tersebut dapat disesuaikan berdasarkan hasil seed generation.
 
@@ -895,48 +895,48 @@ Contoh:
 
 ```text
 trah-prawirodiharjo/
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ page.tsx
-â”‚   â”œâ”€â”€ silsilah/
-â”‚   â”œâ”€â”€ anggota/
-â”‚   â”œâ”€â”€ tentang/
-â”‚   â”œâ”€â”€ auth/
-â”‚   â””â”€â”€ layout.tsx
-â”œâ”€â”€ components/
-â”‚   â”œâ”€â”€ ui/
-â”‚   â”œâ”€â”€ layout/
-â”‚   â”œâ”€â”€ family-tree/
-â”‚   â”‚   â”œâ”€â”€ nodes/
-â”‚   â”‚   â”œâ”€â”€ edges/
-â”‚   â”‚   â”œâ”€â”€ canvas/
-â”‚   â”‚   â”œâ”€â”€ toolbar/
-â”‚   â”‚   â”œâ”€â”€ panels/
-â”‚   â”‚   â””â”€â”€ dialogs/
-â”‚   â”œâ”€â”€ members/
-â”‚   â””â”€â”€ forms/
-â”œâ”€â”€ features/
-â”‚   â”œâ”€â”€ family-tree/
-â”‚   â”œâ”€â”€ family-members/
-â”‚   â”œâ”€â”€ relationships/
-â”‚   â””â”€â”€ activity-history/
-â”œâ”€â”€ lib/
-â”‚   â”œâ”€â”€ supabase/
-â”‚   â”œâ”€â”€ layout-engine/
-â”‚   â”œâ”€â”€ graph/
-â”‚   â”œâ”€â”€ validation/
-â”‚   â””â”€â”€ utils/
-â”œâ”€â”€ hooks/
-â”œâ”€â”€ stores/
-â”œâ”€â”€ types/
-â”œâ”€â”€ supabase/
-â”‚   â”œâ”€â”€ migrations/
-â”‚   â””â”€â”€ seed.sql
-â”œâ”€â”€ scripts/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ public/
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ package.json
-â””â”€â”€ README.md
+├── app/
+│   ├── page.tsx
+│   ├── silsilah/
+│   ├── anggota/
+│   ├── tentang/
+│   ├── auth/
+│   └── layout.tsx
+├── components/
+│   ├── ui/
+│   ├── layout/
+│   ├── family-tree/
+│   │   ├── nodes/
+│   │   ├── edges/
+│   │   ├── canvas/
+│   │   ├── toolbar/
+│   │   ├── panels/
+│   │   └── dialogs/
+│   ├── members/
+│   └── forms/
+├── features/
+│   ├── family-tree/
+│   ├── family-members/
+│   ├── relationships/
+│   └── activity-history/
+├── lib/
+│   ├── supabase/
+│   ├── layout-engine/
+│   ├── graph/
+│   ├── validation/
+│   └── utils/
+├── hooks/
+├── stores/
+├── types/
+├── supabase/
+│   ├── migrations/
+│   └── seed.sql
+├── scripts/
+├── tests/
+├── public/
+├── .env.example
+├── package.json
+└── README.md
 ```
 
 Struktur tersebut merupakan panduan awal. Sesuaikan jika terdapat pendekatan arsitektur yang lebih baik.
@@ -1028,11 +1028,11 @@ Pengujian aksi penambahan wajib mencakup:
 
 Uji setidaknya pada ukuran:
 
-- 1920 Ã— 1080.
-- 1440 Ã— 900.
-- 1280 Ã— 720.
-- 768 Ã— 1024.
-- 390 Ã— 844.
+- 1920 × 1080.
+- 1440 × 900.
+- 1280 × 720.
+- 768 × 1024.
+- 390 × 844.
 
 ### Code Quality
 
@@ -1051,7 +1051,7 @@ Perbaiki seluruh error yang ditemukan sebelum menyatakan proyek selesai.
 
 Kerjakan secara bertahap tetapi lanjutkan sampai seluruh tahapan selesai.
 
-### Phase 1 â€” Planning & Architecture
+### Phase 1 — Planning & Architecture
 
 - Analisis kebutuhan.
 - Tentukan database schema.
@@ -1060,7 +1060,7 @@ Kerjakan secara bertahap tetapi lanjutkan sampai seluruh tahapan selesai.
 - Tentukan design system.
 - Inisialisasi proyek.
 
-### Phase 2 â€” Database & Data Layer
+### Phase 2 — Database & Data Layer
 
 - Buat Supabase migrations.
 - Buat relational schema.
@@ -1069,7 +1069,7 @@ Kerjakan secara bertahap tetapi lanjutkan sampai seluruh tahapan selesai.
 - Implementasikan CRUD.
 - Implementasikan relationship validation.
 
-### Phase 3 â€” Family Tree Engine
+### Phase 3 — Family Tree Engine
 
 - Implementasikan graph transformation.
 - Implementasikan family unit architecture.
@@ -1081,7 +1081,7 @@ Kerjakan secara bertahap tetapi lanjutkan sampai seluruh tahapan selesai.
 
 Prioritaskan penyelesaian family tree engine sebelum memperbanyak halaman tambahan.
 
-### Phase 4 â€” UI/UX Implementation
+### Phase 4 — UI/UX Implementation
 
 - Implementasikan design system.
 - Buat halaman beranda.
@@ -1092,7 +1092,7 @@ Prioritaskan penyelesaian family tree engine sebelum memperbanyak halaman tambah
 - Buat contextual action menu.
 - Buat responsive navigation.
 
-### Phase 5 â€” Collaborative Features
+### Phase 5 — Collaborative Features
 
 - Implementasikan add, edit, dan delete.
 - Implementasikan relationship editing.
@@ -1101,7 +1101,7 @@ Prioritaskan penyelesaian family tree engine sebelum memperbanyak halaman tambah
 - Implementasikan activity logs.
 - Implementasikan permanent delete dan cleanup seluruh relasi yang terdampak.
 
-### Phase 6 â€” Optimization & Quality Assurance
+### Phase 6 — Optimization & Quality Assurance
 
 - Uji dummy data lima generasi.
 - Uji layout kompleks.
@@ -1111,7 +1111,7 @@ Prioritaskan penyelesaian family tree engine sebelum memperbanyak halaman tambah
 - Perbaiki visual inconsistencies.
 - Jalankan lint, typecheck, test, dan production build.
 
-### Phase 7 â€” Finalization
+### Phase 7 — Finalization
 
 - Lengkapi README.
 - Lengkapi environment configuration.
@@ -1201,4 +1201,3 @@ Mulai kerjakan proyek Trah Prawirodiharjo sekarang. Lakukan implementasi langsun
 Ambil keputusan teknis secara mandiri berdasarkan best practices. Dokumentasikan keputusan penting, keterbatasan, dan blocker yang ditemukan.
 
 Kerjakan sampai seluruh fitur utama selesai dan aplikasi siap digunakan.
-

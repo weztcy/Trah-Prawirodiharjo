@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { useFamilyStore } from "../stores/family-store";
+import { generateDemoData } from "../lib/demo-data";
 
 describe("family editing rules", () => {
-  beforeEach(() => useFamilyStore.getState().resetDemo());
+  beforeEach(() => useFamilyStore.getState().hydrateRemote(generateDemoData()));
 
   it("adds a child to the same family unit from either partner card", () => {
     const state = useFamilyStore.getState();
@@ -45,4 +46,3 @@ describe("family editing rules", () => {
     expect(next.familyUnits.filter((unit) => unit.childIds.includes(childId))).toHaveLength(1);
   });
 });
-

@@ -32,4 +32,3 @@ export async function uploadFamilyPhoto(client: SupabaseClient, memberId: string
   if (updateError) throw updateError;
   return path;
 }
-

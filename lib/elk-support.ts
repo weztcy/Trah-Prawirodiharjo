@@ -9,4 +9,3 @@ export async function routeWithElk(graph: { id: string; children: { id: string; 
   const elk = new ELK();
   return elk.layout({ id: graph.id, layoutOptions: { "elk.algorithm": "layered", "elk.direction": "DOWN", "elk.edgeRouting": "ORTHOGONAL" }, children: graph.children, edges: graph.edges });
 }
-

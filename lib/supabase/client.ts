@@ -5,4 +5,3 @@ export function createSupabaseBrowserClient() {
   const { url, anonKey } = requireSupabaseEnv();
   return createBrowserClient(url, anonKey);
 }
-

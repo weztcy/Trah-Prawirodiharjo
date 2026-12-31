@@ -48,4 +48,3 @@ export const defaultLayoutConfig: LayoutConfig = {
   familyGap: 96,
   generationGap: 120,
 };
-

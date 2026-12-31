@@ -28,4 +28,3 @@ export async function fetchRemoteFamilyData(client: SupabaseClient): Promise<Fam
   const generations = deriveGenerations(data);
   return { ...data, persons: provisionalPersons.map((person) => ({ ...person, generation: generations.get(person.id) ?? 1 })) };
 }
-
