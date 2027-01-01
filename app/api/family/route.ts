@@ -5,12 +5,19 @@ import { fetchRemoteFamilyData } from "@/lib/supabase/remote-data";
 
 export const dynamic = "force-dynamic";
 
+function describeFamilyFetchError(error: unknown) {
+  if (error instanceof Error) return error.message;
+  if (error && typeof error === "object" && "message" in error && typeof error.message === "string") return error.message;
+  return "Gagal membaca data keluarga";
+}
+
 export async function GET() {
   if (!isSupabaseConfigured || !supabaseServiceRoleKey) return NextResponse.json({ error: "Supabase server belum dikonfigurasi." }, { status: 503 });
   try {
     const client = createSupabaseServiceRoleClient();
     return NextResponse.json(await fetchRemoteFamilyData(client), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Gagal membaca data keluarga" }, { status: 500 });
+    console.error("Family data fetch failed", error);
+    return NextResponse.json({ error: describeFamilyFetchError(error) }, { status: 500 });
   }
 }
