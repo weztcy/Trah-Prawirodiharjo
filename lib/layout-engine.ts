@@ -1,9 +1,9 @@
 import { Position, type Edge, type Node } from "@xyflow/react";
-import type { FamilyData, FamilyUnit, LayoutConfig } from "@/types/family";
+import type { FamilyData, FamilyUnit, Gender, LayoutConfig } from "@/types/family";
 import { defaultLayoutConfig } from "@/types/family";
 import { deriveGenerations } from "@/lib/family-graph";
 
-export type PersonNodeData = { personId: string; fullName: string; nickname?: string; generation: number; avatarUrl?: string; selected?: boolean };
+export type PersonNodeData = { personId: string; fullName: string; nickname?: string; gender: Gender; generation: number; avatarUrl?: string; simulation?: boolean; selected?: boolean };
 export type JunctionNodeData = { familyUnitId: string };
 export type FamilyEdgeData = { kind: "parent" | "marriage"; railY?: number; railStart?: number; railEnd?: number; drawRail?: boolean; junctionX?: number; junctionY?: number };
 export type TreeNode = Node<PersonNodeData | JunctionNodeData>;
@@ -125,7 +125,7 @@ export function layoutFamilyTree(data: FamilyData, config: LayoutConfig = defaul
   });
   positions.forEach((position, personId) => {
     const person = personById.get(personId); if (!person) return;
-    nodes.push({ id: person.id, type: "person", position, data: { personId: person.id, fullName: person.fullName, nickname: person.nickname, generation: generations.get(person.id) ?? 1, avatarUrl: person.avatarUrl }, sourcePosition: Position.Right, targetPosition: Position.Top, style: { width: config.nodeWidth, height: config.nodeHeight } });
+    nodes.push({ id: person.id, type: "person", position, data: { personId: person.id, fullName: person.fullName, nickname: person.nickname, gender: person.gender, generation: generations.get(person.id) ?? 1, avatarUrl: person.avatarUrl, simulation: person.simulation }, sourcePosition: Position.Right, targetPosition: Position.Top, style: { width: config.nodeWidth, height: config.nodeHeight } });
   });
   const maxGeneration = Math.max(...generations.values(), 1);
   return { nodes, edges, width: Math.max(...Array.from(maxXByGeneration.values()), 900) + 80, height: maxGeneration * (config.nodeHeight + config.generationGap) + 180 };

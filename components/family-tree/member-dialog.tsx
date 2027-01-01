@@ -12,6 +12,7 @@ import type { Person } from '@/types/family';
 import { fileToDataUrl } from '@/lib/photo';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { PhotoCropper } from './photo-cropper';
+import { getPersonAvatarUrl } from '@/lib/profile-assets';
 
 const memberSchema = z.object({
   fullName: z.string().trim().min(1, 'Nama lengkap wajib diisi.'),
@@ -204,7 +205,7 @@ export function MemberDialog({ mode, person, onClose }: MemberDialogProps) {
                   <input id="avatar" type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhoto} disabled={uploading} />
                   <small className="photo-field-note">{uploading ? `Mengunggah foto ${uploadProgress}%...` : isSupabaseConfigured ? 'Foto akan dipotong square lalu disimpan ke Supabase Storage.' : 'Foto akan dipotong square sebelum disimpan.'}</small>
                   {uploading && <progress value={uploadProgress} max="100" style={{ width: '100%' }} />}
-                  {avatarUrl && <div className="photo-field-preview"><img src={avatarUrl} alt="Pratinjau foto" /><button type="button" className="button-secondary" onClick={removeCurrentPhoto}>Hapus foto</button></div>}
+                  {(avatarUrl || (mode === 'edit' && person ? getPersonAvatarUrl(person) : undefined)) && <div className="photo-field-preview"><img src={avatarUrl || getPersonAvatarUrl(person)} alt="Pratinjau foto" /><button type="button" className="button-secondary" onClick={removeCurrentPhoto}>Hapus foto</button></div>}
                 </div>
               </div>
             )}

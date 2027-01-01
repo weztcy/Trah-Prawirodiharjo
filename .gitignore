@@ -3,3 +3,7 @@ node_modules
 out
 .env.local
 coverage
+test-results
+*.tsbuildinfo
+supabase/.temp
+supabase/.branches

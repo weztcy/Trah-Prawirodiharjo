@@ -4,6 +4,7 @@ import { FamilyGallery, type FamilyGalleryItem } from '@/components/about/family
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { fetchRemoteFamilyData } from '@/lib/supabase/remote-data';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
+import { getPersonAvatarUrl } from '@/lib/profile-assets';
 
 const principles = [
   { icon: Archive, title: 'Warisan yang tertata', copy: 'Nama, hubungan, dan cerita dirapikan agar mudah ditelusuri oleh keluarga lintas generasi.' },
@@ -26,7 +27,7 @@ async function getGalleryItems(): Promise<FamilyGalleryItem[]> {
     const { data: { user } } = await client.auth.getUser();
     if (!user) return [];
     const family = await fetchRemoteFamilyData(client);
-    return family.persons.filter((person) => Boolean(person.avatarUrl)).map((person) => ({ id: person.id, src: person.avatarUrl!, alt: `Foto profil ${person.fullName}`, title: person.fullName, category: `Generasi ${person.generation}`, place: person.birthPlace ?? person.residence ?? 'Arsip keluarga', note: person.biography ?? 'Foto profil anggota keluarga yang tersimpan di arsip privat.' }));
+    return family.persons.flatMap((person) => { const avatarUrl = getPersonAvatarUrl(person); return avatarUrl ? [{ id: person.id, src: avatarUrl, alt: `Foto profil ${person.fullName}`, title: person.fullName, category: `Generasi ${person.generation}`, place: person.birthPlace ?? person.residence ?? 'Arsip keluarga', note: person.biography ?? 'Foto profil anggota keluarga yang tersimpan di arsip privat.' }] : []; });
   } catch {
     return [];
   }

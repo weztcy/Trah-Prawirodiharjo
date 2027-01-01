@@ -8,6 +8,12 @@ export const dynamic = "force-dynamic";
 
 type MutationBody = { kind: "add_spouse" | "add_child" | "update" | "delete" | "move_child"; personId?: string; childId?: string; familyUnitId?: string; member?: Record<string, unknown>; patch?: Record<string, unknown> };
 
+function mutationErrorMessage(error: unknown) {
+  if (error instanceof Error) return error.message;
+  if (error && typeof error === "object" && "message" in error && typeof error.message === "string") return error.message;
+  return "Mutasi gagal";
+}
+
 export async function POST(request: Request) {
   if (!isSupabaseConfigured || !supabaseServiceRoleKey) return NextResponse.json({ error: "Supabase server belum dikonfigurasi." }, { status: 503 });
   if (!await hasEditorSession()) return NextResponse.json({ error: "Password editor diperlukan" }, { status: 401 });
@@ -38,6 +44,6 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(await fetchRemoteFamilyData(client), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Mutasi gagal" }, { status: 500 });
+    return NextResponse.json({ error: mutationErrorMessage(error) }, { status: 500 });
   }
 }

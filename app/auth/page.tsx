@@ -3,7 +3,6 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { KeyRound, ShieldCheck } from "lucide-react";
-import { isEditorAuthConfigured } from "@/lib/supabase/env";
 
 export default function AuthPage() {
   const [password, setPassword] = useState("");
@@ -13,10 +12,6 @@ export default function AuthPage() {
     event.preventDefault();
     setStatus("");
     setError("");
-    if (!isEditorAuthConfigured) {
-      setError("Password editor belum dikonfigurasi di environment production.");
-      return;
-    }
     const response = await fetch("/api/auth/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
     const body = await response.json().catch(() => ({})) as { error?: string };
     if (!response.ok) {

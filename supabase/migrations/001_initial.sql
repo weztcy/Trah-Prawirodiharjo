@@ -184,7 +184,7 @@ begin
     from family_units fu join family_unit_partners fup on fup.family_unit_id = fu.id where fup.member_id = p_person_id;
   insert into family_members(full_name, gender, birth_date, birth_place, occupation, avatar_path, is_simulation, created_by)
     values (trim(p_full_name), p_gender, p_birth_date, p_birth_place, p_occupation, p_avatar_path, false, auth.uid()) returning id into new_member_id;
-  insert into family_units(generation, is_simulation) values (parent_generation) returning id into new_unit_id;
+  insert into family_units(generation, is_simulation) values (parent_generation, false) returning id into new_unit_id;
   insert into family_unit_partners(family_unit_id, member_id, partner_order) values (new_unit_id, p_person_id, 0), (new_unit_id, new_member_id, 1);
   insert into activity_logs(actor_id, action_type, entity_type, entity_id, new_data) values (auth.uid(), 'spouse_added', 'family_unit', new_unit_id, jsonb_build_object('member_id', new_member_id, 'person_id', p_person_id));
   return new_unit_id;

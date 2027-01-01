@@ -3,7 +3,7 @@
 const editorSessionCookie = "trah_editor_session";
 
 export function middleware(request: NextRequest) {
-  const editorRoute = ["/anggota", "/riwayat"].some((path) => request.nextUrl.pathname.startsWith(path));
+  const editorRoute = ["/dashboard", "/riwayat"].some((path) => request.nextUrl.pathname.startsWith(path));
   if (editorRoute && !request.cookies.has(editorSessionCookie)) {
     const url = request.nextUrl.clone();
     url.pathname = "/auth";
@@ -13,4 +13,4 @@ export function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/anggota/:path*", "/riwayat/:path*"] };
+export const config = { matcher: ["/dashboard/:path*", "/riwayat/:path*"] };
